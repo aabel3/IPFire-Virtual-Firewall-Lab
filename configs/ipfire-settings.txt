@@ -1,0 +1,38 @@
+# IPFire virtual firewall lab - every setting used
+# Secrets are placeholders. Do not commit real passwords.
+
+[Hypervisor]
+Product            = Oracle VirtualBox
+IPFire VM          = Abel_IPFire (type: Linux, Oracle Linux 4.x 64-bit)
+Base memory        = 5180 MB
+Adapter 1 (RED)    = Bridged Adapter (host Wi-Fi card)
+Adapter 2 (GREEN)  = Bridged Adapter (host Wi-Fi card)   # an Internal Network isolates GREEN better
+Client VM          = Abel_UbuntuA (Ubuntu), one adapter on the GREEN network
+
+[IPFire installation]
+Version            = IPFire 2.29 (x86_64), Core Update 191
+Hostname           = ipfire
+Domain             = localdomain
+root password      = <strong-password>
+admin password     = <strong-password>
+Network config     = GREEN + RED
+RED address        = DHCP (from the host network)
+GREEN address      = 192.168.1.1
+GREEN netmask      = 255.255.255.0
+
+[WebGUI]
+URL                = https://192.168.1.1:444
+User               = admin
+
+[DNS]   (Network > Domain Name System)
+Servers            = ISP-assigned servers, IPFire DNS server, 8.8.8.8 (Google)
+Expected state     = Status: Working, 8.8.8.8 = OK
+
+[IPS]   (Firewall > Intrusion Prevention System)
+Enabled            = yes
+Monitored          = RED and GREEN
+Ruleset            = any provider, with web_client rules selected
+Observed           = RUNNING, 80.46 MB memory
+
+[Time server]   (Services > Time Server)
+Source             = NTP pool zone for Canada (ca.pool.ntp.org)
